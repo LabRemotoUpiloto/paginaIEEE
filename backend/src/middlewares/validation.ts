@@ -13,12 +13,12 @@
  */
 
 import { Request, Response, NextFunction } from 'express';
-import { AnyZodObject, ZodError } from 'zod';
+import { ZodTypeAny, ZodError } from 'zod';
 
 type ValidateSource = 'body' | 'query' | 'params';
 
 export const validate =
-  (schema: AnyZodObject, source: ValidateSource = 'body') =>
+  (schema: ZodTypeAny, source: ValidateSource = 'body') =>
   async (req: Request, res: Response, next: NextFunction): Promise<void> => {
     try {
       const data = req[source];

@@ -20,7 +20,7 @@ import { logger } from './logger';
  * Función factory para crear una nueva instancia de PrismaClient
  * con configuración de logging basada en eventos.
  */
-const prismaClientSingleton = (): PrismaClient => {
+const prismaClientSingleton = () => {
   return new PrismaClient({
     log: [
       { emit: 'event', level: 'query' },
@@ -31,7 +31,7 @@ const prismaClientSingleton = (): PrismaClient => {
 };
 
 declare global {
-  var prismaGlobal: PrismaClient | undefined;
+  var prismaGlobal: ReturnType<typeof prismaClientSingleton> | undefined;
 }
 
 /**

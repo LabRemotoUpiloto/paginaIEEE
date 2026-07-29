@@ -125,7 +125,7 @@ app.use('/api/', rateLimiter);
 // ──────────────────────────────────────────────
 
 /** Endpoint de prueba simple */
-app.get('/test', (req, res) => {
+app.get('/test', (_req, res) => {
   res.json({ message: 'Test endpoint works!' });
 });
 

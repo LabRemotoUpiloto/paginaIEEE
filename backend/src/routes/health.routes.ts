@@ -59,7 +59,7 @@ router.get('/ready', async (req, res) => {
     });
   }
 
-  res.status(200).json({
+  return res.status(200).json({
     status: 'ready',
     timestamp: new Date().toISOString(),
     correlationId: req.correlationId,
